@@ -32,7 +32,8 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.pocketnoteslists.gcg6sv"
+      "package": "app.pocketnoteslists.gcg6sv",
+      "versionCode": 2
     }
   }
 }
