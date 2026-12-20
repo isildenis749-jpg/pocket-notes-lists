@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Tuck Notes",
+        "subtitle": "Private Notes With a Lock",
+        "description": "Keep your thoughts to yourself.\n\nTuck is a simple place to write things down and keep them behind a lock. Set up your access once, and your notes stay tucked away until you open them.\n\nForgot your way in? Tuck includes a recovery step so you are not locked out of your own words.\n\nWrite quickly, open any note to keep editing, and enjoy a clean, smooth design with gentle haptic feedback and fluid animations.\n\nWhat you get:\n- A lock screen that protects your notes\n- Easy first-time setup\n- A recovery option if you lose access\n- Individual note pages for writing and editing\n- Optional notifications\n- Quick actions from your home screen icon\n\nTuck is for the ideas, lists, and private moments you want to keep close.",
+        "keywords": [
+          "secure",
+          "journal",
+          "diary",
+          "memo",
+          "password",
+          "protect",
+          "jot",
+          "write",
+          "vault",
+          "safe",
+          "text",
+          "pin"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Tuck Notes",
+        "shortDescription": "Write private notes and keep them safely behind a lock screen.",
+        "fullDescription": "Tuck Notes is a simple notepad for the things you want to keep to yourself. Write an idea, a list, or a private thought, then rest easy knowing it sits behind a lock.\n\nGetting started is quick. A short setup lets you choose how you unlock the app, and from then on a lock screen greets you each time you open it. Your writing stays out of sight until you are ready.\n\nIf you ever lose access, a recovery screen helps you get back in, so a forgotten code does not mean losing your words.\n\nEvery entry has its own page, which makes it easy to open, read, and keep editing. The interface is clean and smooth, with subtle haptic feedback and fluid animations that make writing feel pleasant.\n\nKey features:\n- Lock screen to keep entries private\n- Guided first-time setup\n- Recovery option for regaining access\n- A dedicated page for each entry\n- Optional notifications\n- Home screen quick actions for faster access\n\nChoose this app if you want a calm, uncluttered place to jot things down and keep them secure. It is built for journaling, personal memos, and quick thoughts that deserve a little privacy."
+      }
+    }
+  }
+}
