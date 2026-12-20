@@ -83,6 +83,9 @@ const enUS: Strings = {
   ex1Title: "Ideas for Mom's birthday",
   ex1Body: "Gift card for the garden center. Photo book of last summer. Book the table for Saturday.",
   ex2Title: "Groceries",
+  eulaTitle: "License agreement",
+  eulaAgree: "I have read and accept the license agreement",
+  eulaBody: enGB.eulaBody.replace(/Licence/g, "License"),
 };
 
 const hu: Strings = {
