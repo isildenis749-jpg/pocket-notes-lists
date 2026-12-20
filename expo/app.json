@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Pocket Notes & Lists",
+    "slug": "p893f1e4313c44c0480c391b198065fe4",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p893f1e4313c44c0480c391b198065fe4",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.pocketnoteslists.gcg6sv"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.pocketnoteslists.gcg6sv"
+    }
+  }
+}
