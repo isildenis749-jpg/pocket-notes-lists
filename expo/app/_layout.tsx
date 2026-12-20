@@ -16,6 +16,7 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { AppProvider, useApp } from "../lib/app";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -55,6 +56,15 @@ export const unstable_settings = {
 };
 
 export default function RootLayout() {
+  return (
+    <AppProvider>
+      <RootStack />
+    </AppProvider>
+  );
+}
+
+function RootStack() {
+  const { ready } = useApp();
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
 
@@ -71,7 +81,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !ready) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
