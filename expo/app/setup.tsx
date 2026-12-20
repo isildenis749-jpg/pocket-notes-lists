@@ -1,7 +1,8 @@
 import { Image } from "expo-image";
 import { Redirect } from "expo-router";
 import { useState } from "react";
-import { View } from "react-native";
+import { SymbolView } from "expo-symbols";
+import { Pressable, View } from "react-native";
 
 import { ChoiceList } from "@/components/ChoiceList";
 import { FormScreen } from "@/components/FormScreen";
@@ -10,15 +11,18 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { useApp } from "@/lib/app";
-import { success } from "@/lib/haptics";
+import { success, tick } from "@/lib/haptics";
 import { LANGUAGES, QUESTION_IDS, type QuestionId } from "@/lib/i18n";
-import { isValidAnswer, isValidPin, pinsMatch } from "@/lib/pin";
-
-const STEPS = 4;
+import { isValidPin } from "@/lib/pin";
+import { canLeaveStep, SETUP_STEPS } from "@/lib/setup";
+import { symbolProps } from "@/lib/symbols";
+import { useThemeColors } from "@/lib/theme";
 
 export default function SetupScreen() {
   const { isSetUp, t, lang, setLang, completeSetup } = useApp();
   const [step, setStep] = useState(0);
+  const c = useThemeColors();
+  const [accepted, setAccepted] = useState(false);
   const [pin, setPin] = useState("");
   const [repeat, setRepeat] = useState("");
   const [questionId, setQuestionId] = useState<QuestionId>("q1");
@@ -26,12 +30,12 @@ export default function SetupScreen() {
 
   if (isSetUp) return <Redirect href="/" />;
 
-  const canGoOn = step === 2 ? pinsMatch(pin, repeat) : step === 3 ? isValidAnswer(answer) : true;
+  const canGoOn = canLeaveStep(step, { accepted, pin, repeat, answer });
   const mismatch = isValidPin(pin) && repeat.length >= pin.length && repeat !== pin;
 
   const next = () => {
     if (!canGoOn) return;
-    if (step < STEPS - 1) {
+    if (step < SETUP_STEPS - 1) {
       setStep(step + 1);
       return;
     }
@@ -43,13 +47,36 @@ export default function SetupScreen() {
     <FormScreen
       footer={
         <>
+          {step === 2 ? (
+            <Pressable
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: accepted }}
+              aria-checked={accepted}
+              accessibilityLabel={t("eulaAgree")}
+              onPress={() => {
+                tick();
+                setAccepted(!accepted);
+              }}
+              className="mb-stack min-h-[44px] flex-row items-center gap-item active:opacity-60"
+            >
+              <SymbolView
+                key={accepted ? "on" : "off"}
+                {...symbolProps(accepted ? "checkmark.square.fill" : "square", {
+                  android: accepted ? "check_box" : "check_box_outline_blank",
+                })}
+                size={26}
+                tintColor={accepted ? c.primary : c.mutedForeground}
+              />
+              <Text className="flex-1 text-[15px] leading-[20px]">{t("eulaAgree")}</Text>
+            </Pressable>
+          ) : null}
           <Button
             onPress={next}
             disabled={!canGoOn}
             accessibilityState={{ disabled: !canGoOn }}
             className={canGoOn ? "min-h-[52px]" : "min-h-[52px] opacity-40"}
           >
-            {t("next")}
+            {step === 2 ? t("continue") : t("next")}
           </Button>
           {step > 0 ? (
             <Button variant="ghost" onPress={() => setStep(step - 1)}>
@@ -62,9 +89,9 @@ export default function SetupScreen() {
       <View
         className="flex-row gap-stack"
         accessibilityRole="progressbar"
-        accessibilityValue={{ min: 1, max: STEPS, now: step + 1 }}
+        accessibilityValue={{ min: 1, max: SETUP_STEPS, now: step + 1 }}
       >
-        {Array.from({ length: STEPS }, (_, i) => (
+        {Array.from({ length: SETUP_STEPS }, (_, i) => (
           <View key={i} className={i <= step ? "h-[4px] flex-1 rounded-full bg-primary" : "h-[4px] flex-1 rounded-full bg-muted"} />
         ))}
       </View>
@@ -103,6 +130,21 @@ export default function SetupScreen() {
       {step === 2 ? (
         <View className="gap-item pt-group">
           <Text accessibilityRole="header" className="text-[28px] font-bold leading-[34px]">
+            {t("eulaTitle")}
+          </Text>
+          {t("eulaBody")
+            .split("\n\n")
+            .map((paragraph) => (
+              <Text key={paragraph} className="text-[15px] leading-[22px] text-muted-foreground">
+                {paragraph}
+              </Text>
+            ))}
+        </View>
+      ) : null}
+
+      {step === 3 ? (
+        <View className="gap-item pt-group">
+          <Text accessibilityRole="header" className="text-[28px] font-bold leading-[34px]">
             {t("pinTitle")}
           </Text>
           <Text className="mb-stack text-[15px] text-muted-foreground">{t("pinHint")}</Text>
@@ -112,7 +154,7 @@ export default function SetupScreen() {
         </View>
       ) : null}
 
-      {step === 3 ? (
+      {step === 4 ? (
         <View className="pt-group">
           <Text accessibilityRole="header" className="text-[28px] font-bold leading-[34px]">
             {t("recTitle")}
