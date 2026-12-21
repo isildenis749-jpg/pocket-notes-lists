@@ -37,7 +37,7 @@ export default function NotesScreen() {
   const hasExamples = notes.some((note) => note.example);
 
   return (
-    <View className="flex-1 bg-background">
+    <>
       <Stack.Screen
         options={{
           headerShown: true,
@@ -47,9 +47,9 @@ export default function NotesScreen() {
           headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
         }}
       />
-      <HeaderActions actions={[{ icon: "lock", label: t("lock"), onPress: lock }]} />
       <FlatList
         key={columns}
+        className="flex-1 bg-background"
         data={notes}
         keyExtractor={(note) => note.id}
         numColumns={columns}
@@ -88,6 +88,8 @@ export default function NotesScreen() {
           ) : undefined
         }
       />
+      {/* The list is the screen's first view, with no wrapper: iOS collapses the large title only then. */}
+      <HeaderActions actions={[{ icon: "lock", label: t("lock"), onPress: lock }]} />
       <View pointerEvents="box-none" className="absolute bottom-0 left-0 right-0">
         <LinearGradient
           pointerEvents="none"
@@ -106,6 +108,6 @@ export default function NotesScreen() {
           </Button>
         </View>
       </View>
-    </View>
+    </>
   );
 }
